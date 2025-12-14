@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 首页</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Q-Smart 足答对决平台</h1>
+    <p>全面分析足球运动员数据，深入了解球员表现和球队特点</p>
+</div>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <div class="stat-label">球员总数</div>
+        <div class="stat-value" id="total-players">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">球队总数</div>
+        <div class="stat-value" id="total-teams">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">总进球数</div>
+        <div class="stat-value" id="total-goals">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">总助攻数</div>
+        <div class="stat-value" id="total-assists">0</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>评分最高球员</h2>
+    <div class="top-players-shell" id="top-players">
+        <p>加载中...</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="data-lists-container">
+        <div class="column">
+            <h2>进球榜 TOP 5</h2>
+            <div class="top-list" id="top-scorers">
+                <div class="top-list-item">
+                    <span>加载中...</span>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <h2>助攻榜 TOP 5</h2>
+            <div class="top-list" id="top-assisters">
+                <div class="top-list-item">
+                    <span>加载中...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>球员位置分布</h2>
+    <div class="chart-container" id="position-chart"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %} 

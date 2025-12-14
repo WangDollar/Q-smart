@@ -1,0 +1,424 @@
+.position-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.position-tab {
+    flex: 0 0 20%; /* 每行5个标签 */
+    text-align: center;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.position-tab.active {
+    background: #2c5cbe;
+    color: white;
+}
+
+.position-tab:hover:not(.active) {
+    background: #f0f6ff;
+}
+
+/* 行列布局样式 */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
+}
+
+.column h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.position-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.position-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.position-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.position-stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c5cbe;
+    margin: 10px 0;
+}
+
+.position-stat-label {
+    color: #666;
+    font-size: 16px;
+}
+
+.position-chart-container {
+    height: 400px;
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.position-players {
+    margin-top: 0;
+}
+
+.position-players h3 {
+    margin-top: 0;
+}
+
+.best-player-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.best-player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.best-player-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.best-player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.best-player-info {
+    flex: 1;
+}
+
+.best-player-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #2c5cbe;
+}
+
+.best-player-team {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.best-player-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.best-player-stat {
+    display: flex;
+    align-items: center;
+    background: #f0f6ff;
+    border-radius: 20px;
+    padding: 5px 15px;
+}
+
+.best-player-stat-label {
+    color: #666;
+    margin-right: 5px;
+}
+
+.best-player-stat-value {
+    font-weight: bold;
+    color: #2c5cbe;
+}
+
+.best-player-rating {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2c5cbe;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.best-player-rating-label {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 球员列表样式 */
+.position-player-list-container {
+    margin-top: 20px;
+}
+
+.position-player-list-container h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.position-player-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.position-player-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.position-player-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.position-player-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #2c5cbe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.position-player-info {
+    flex: 1;
+}
+
+.position-player-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.position-player-team {
+    color: #666;
+    font-size: 14px;
+}
+
+.position-player-stats {
+    margin-top: 5px;
+    display: flex;
+    gap: 10px;
+}
+
+.position-player-stat {
+    font-size: 12px;
+    color: #666;
+}
+
+.position-player-stat span {
+    font-weight: bold;
+    color: #2c5cbe;
+}
+
+.position-player-rating {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c5cbe;
+    margin-left: 10px;
+}
+
+/* 加载和错误状态 */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+.error-message {
+    text-align: center;
+    padding: 20px;
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.05);
+    border-radius: 10px;
+}
+
+/* 媒体查询 - 响应式设计 */
+@media (max-width: 992px) {
+    .position-tab {
+        flex: 0 0 25%; /* 中等屏幕每行4个标签 */
+    }
+}
+
+@media (max-width: 768px) {
+    .position-tab {
+        flex: 0 0 33.33%; /* 小屏幕每行3个标签 */
+    }
+}
+
+@media (max-width: 576px) {
+    .position-tab {
+        flex: 0 0 50%; /* 更小屏幕每行2个标签 */
+    }
+}
+
+/* 其他优秀球员样式 */
+.other-best-players {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.other-player-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.other-player-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.other-player-rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f0f6ff;
+    color: #2c5cbe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.other-player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.other-player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.other-player-info {
+    flex: 1;
+}
+
+.other-player-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 3px;
+    color: #333;
+}
+
+.other-player-team {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.other-player-stat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+.other-player-stat span {
+    background: #f0f6ff;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+/* 媒体查询 - 响应式样式补充 */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+    
+    .column {
+        width: 100%;
+    }
+    
+    .position-chart-container {
+        height: 300px;
+    }
+    
+    .position-tabs {
+        flex-wrap: wrap;
+        border-radius: 10px;
+    }
+    
+    .best-player-stats {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .best-player-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+    
+    .best-player-rating {
+        font-size: 28px;
+    }
+    
+    .other-best-players {
+        grid-template-columns: 1fr;
+    }
+} 

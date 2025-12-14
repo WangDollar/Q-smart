@@ -1,0 +1,247 @@
+.search-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-select {
+    min-width: 150px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 16px;
+    background-color: white;
+}
+
+/* 视图切换按钮 */
+.view-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    background-color: #2c5cbe;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.view-switcher:hover {
+    background-color: #1e4b9e;
+}
+
+.view-switcher i {
+    margin-right: 5px;
+}
+
+/* 表格视图样式 */
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.player-table th {
+    cursor: pointer;
+}
+
+.player-table th:hover {
+    background-color: #e0eaff;
+}
+
+.player-table th i {
+    margin-left: 5px;
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-initial {
+    width: 100%;
+    height: 100%;
+    background: #2c5cbe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.player-name {
+    display: flex;
+    align-items: center;
+}
+
+.player-name-text {
+    margin-left: 10px;
+}
+
+.highlight {
+    background-color: #f5f9ff !important;
+}
+
+/* 卡片视图样式 */
+#player-cards-container {
+    display: none; /* 默认隐藏卡片视图 */
+}
+
+.player-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.loading-cards, .no-data {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    font-size: 16px;
+    color: #666;
+}
+
+.player-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.player-card-header {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    background-color: #f8faff;
+    position: relative;
+}
+
+.player-card-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 15px;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.player-card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-card-initial {
+    width: 100%;
+    height: 100%;
+    background: #2c5cbe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.player-card-info {
+    flex: 1;
+}
+
+.player-card-name {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.player-card-team {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.player-card-position {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 15px;
+    background-color: #e0eaff;
+    color: #2c5cbe;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.player-card-rating {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #2c5cbe;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.player-card-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 15px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+}
+
+.player-card-footer {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    background-color: #fafafa;
+}
+
+.footer-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} 

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球运动员数据可视化平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <div class="shell">
+            <ul class="nav">
+                <li class="logo" id="logo">
+                    <a href="/">
+                        <div class="icon">
+                            <div class="imageBox">
+                                <span>⚽</span>
+                            </div>
+                        </div>
+                        <div class="text">足球数据可视化</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/' %}active{% endif %}">
+                    <a href="/">
+                        <div class="icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="text">首页</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/players' %}active{% endif %}">
+                    <a href="/players">
+                        <div class="icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="text">球员详情</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/teams' %}active{% endif %}">
+                    <a href="/teams">
+                        <div class="icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="text">球队分析</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/rankings' %}active{% endif %}">
+                    <a href="/rankings">
+                        <div class="icon">
+                            <i class="fas fa-list-ol"></i>
+                        </div>
+                        <div class="text">数据排行</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/positions' %}active{% endif %}">
+                    <a href="/positions">
+                        <div class="icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="text">位置分析</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/compare' %}active{% endif %}">
+                    <a href="/compare">
+                        <div class="icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="text">球员对比</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/ai_analysis' %}active{% endif %}">
+                    <a href="/ai_analysis">
+                        <div class="icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="text">AI足智</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/team_analysis' %}active{% endif %}">
+                    <a href="/team_analysis">
+                        <div class="icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="text">组队分析</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/best_xi' %}active{% endif %}">
+                    <a href="/best_xi">
+                        <div class="icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="text">最佳阵容</div>
+                    </a>
+                </li>
+                <li class="{% if request.path == '/recommendations' %}active{% endif %}">
+                    <a href="/recommendations">
+                        <div class="icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="text">智能推荐</div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <script>
+        // 导航栏切换功能
+        let nav = document.querySelectorAll(".nav li");
+        function activeLink() {
+            nav.forEach((item) => {
+                if (!item.classList.contains("logo")) {
+                    item.classList.remove("active");
+                }
+            });
+            if (!this.classList.contains("logo")) {
+                this.classList.add("active");
+            }
+        }
+        nav.forEach((item) => item.addEventListener("click", activeLink));
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

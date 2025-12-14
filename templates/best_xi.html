@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/best_xi.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>足球最佳适宜人推荐</h1>
+    <p>基于球员赛季表现数据，为您推荐4-4-2和5-4-1两种阵型下的最佳阵容。</p>
+</div>
+
+<div class="card">
+    <div class="tabs">
+        <button class="tab-button active" onclick="switchFormation('formation-442')">4-4-2 阵型</button>
+        <button class="tab-button" onclick="switchFormation('formation-541')">5-4-1 阵型</button>
+    </div>
+
+    <div id="formation-442" class="formation-content active">
+        <!-- 4-4-2 阵型图 -->
+        <div class="pitch">
+            <div class="goal"></div>
+            <div class="pitch-lines"></div>
+            <!-- 守门员 -->
+            <div class="player gk" data-role="GK" style="--player-top: 50%; --player-left: 8%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">门将: 待定</div>
+            </div>
+            <!-- 后卫 -->
+            <div class="player df" data-role="LB" style="--player-top: 80%; --player-left: 25%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">左后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="CB" data-index="0" style="--player-top: 60%; --player-left: 22%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="CB" data-index="1" style="--player-top: 40%; --player-left: 22%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="RB" style="--player-top: 20%; --player-left: 25%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">右后卫: 待定</div>
+            </div>
+            <!-- 中场 -->
+            <div class="player mf" data-role="LM" style="--player-top: 85%; --player-left: 45%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">左中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="CM" data-index="0" style="--player-top: 60%; --player-left: 40%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="CM" data-index="1" style="--player-top: 40%; --player-left: 40%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="RM" style="--player-top: 15%; --player-left: 45%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">右中场: 待定</div>
+            </div>
+            <!-- 前锋 -->
+            <div class="player fw" data-role="ST" data-index="0" style="--player-top: 60%; --player-left: 48%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">前锋: 待定</div>
+            </div>
+            <div class="player fw" data-role="ST" data-index="1" style="--player-top: 40%; --player-left: 48%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">前锋: 待定</div>
+            </div>
+
+            <div class="analysis-card">
+                <h2 class="card-title">阵容推荐分析</h2>
+                <div class="analysis-content">
+                    <p><strong>阵型优势:</strong> 4-4-2阵型攻守均衡，中场覆盖面广，双前锋配置能给对方防线持续施压。</p>
+                    <p><strong>球员选择原因:</strong></p>
+                    <ul>
+                        <li><strong>门将:</strong> 选中的门将具有出色的反应速度和区域控制能力，是防线的可靠保障。</li>
+                        <li><strong>后防线:</strong> 边后卫具备强大的往返能力，攻防俱佳。中后卫组合身体强壮，制空能力和正面防守能力突出。</li>
+                        <li><strong>中场:</strong> 边路球员速度快，突破能力强，能有效撕开对方防线。中路搭档则兼具防守硬度和组织调度能力。</li>
+                        <li><strong>前锋线:</strong> 一名强力中锋作为支点，配合一名影锋或速度型前锋，组合多样，得分手段丰富。</li>
+                    </ul>
+                    <p>该阵容结合了球员个人能力和战术适配性，能够在比赛中展现出强大的整体实力。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="formation-541" class="formation-content">
+        <!-- 5-4-1 阵型图 -->
+        <div class="pitch">
+            <div class="goal"></div>
+            <div class="pitch-lines"></div>
+            <!-- 守门员 -->
+            <div class="player gk" data-role="GK" style="--player-top: 50%; --player-left: 8%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">门将: 待定</div>
+            </div>
+            <!-- 后卫 -->
+            <div class="player df" data-role="LWB" style="--player-top: 90%; --player-left: 30%;">
+                 <div class="player-avatar"></div>
+                <div class="player-name">左边翼卫: 待定</div>
+            </div>
+            <div class="player df" data-role="CB" data-index="0" style="--player-top: 70%; --player-left: 20%;">
+                 <div class="player-avatar"></div>
+                <div class="player-name">中后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="CB" data-index="1" style="--player-top: 50%; --player-left: 18%;">
+                 <div class="player-avatar"></div>
+                <div class="player-name">中后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="CB" data-index="2" style="--player-top: 30%; --player-left: 20%;">
+                 <div class="player-avatar"></div>
+                <div class="player-name">中后卫: 待定</div>
+            </div>
+            <div class="player df" data-role="RWB" style="--player-top: 10%; --player-left: 30%;">
+                 <div class="player-avatar"></div>
+                <div class="player-name">右边翼卫: 待定</div>
+            </div>
+            <!-- 中场 -->
+            <div class="player mf" data-role="LM" style="--player-top: 75%; --player-left: 42%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">左中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="CM" data-index="0" style="--player-top: 60%; --player-left: 38%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="CM" data-index="1" style="--player-top: 40%; --player-left: 38%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中场: 待定</div>
+            </div>
+            <div class="player mf" data-role="RM" style="--player-top: 25%; --player-left: 42%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">右中场: 待定</div>
+            </div>
+            <!-- 前锋 -->
+            <div class="player fw" data-role="ST" style="--player-top: 50%; --player-left: 48%;">
+                <div class="player-avatar"></div>
+                <div class="player-name">中锋: 待定</div>
+            </div>
+
+            <div class="analysis-card">
+                <h2 class="card-title">阵容推荐分析</h2>
+                <div class="analysis-content">
+                    <p><strong>阵型优势:</strong> 5-4-1阵型以稳固的防守为基础，通过边翼卫的插上和快速反击来创造机会。非常适合需要加强防守反击的战术。</p>
+                    <p><strong>球员选择原因:</strong></p>
+                    <ul>
+                        <li><strong>门将:</strong> 同样要求门将有极佳的选位和扑救能力，为五后卫体系提供最后一道屏障。</li>
+                        <li><strong>后防线:</strong> 三中卫体系提供了强大的正面防守覆盖，两名边翼卫是战术的关键，需要具备极强的体能和攻防转换能力。</li>
+                        <li><strong>中场:</strong> 四人中场能有效控制中场中路，保护防线并为反击提供支持。边路球员需要有内切和传中的能力。</li>
+                        <li><strong>前锋线:</strong> 单前锋需要具备出色的个人能力，既能作为支点，也能依靠速度撕扯防线。</li>
+                    </ul>
+                    <p>此阵容强调纪律性和战术执行力，通过压缩空间和快速转换，最大化发挥球员的特点。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" id="player-details-card" style="display: none;">
+    <h2 class="card-title" id="player-details-title">球员数据详情</h2>
+    <div id="player-info">
+        <p><strong>球员姓名:</strong> <span id="detail-player-name"></span></p>
+        <p><strong>核心优势:</strong> <span id="detail-player-advantage"></span></p>
+    </div>
+    <div class="charts-grid">
+        <div id="radar-chart" class="chart-container"></div>
+        <div id="bar-chart" class="chart-container"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetchBestXIData();
+});
+
+function fetchBestXIData() {
+    fetch('/api/best_xi')
+        .then(response => response.json())
+        .then(res => {
+            if (res.code === 0) {
+                populateFormation('formation-442', res.data['4-4-2']);
+                populateFormation('formation-541', res.data['5-4-1']);
+            } else {
+                console.error('Failed to fetch best XI data:', res.message);
+            }
+        })
+        .catch(error => console.error('Error fetching best XI data:', error));
+}
+
+const positionDisplayNames = {
+    'GK': '门将',
+    'LB': '左后卫', 'CB': '中后卫', 'RB': '右后卫',
+    'LWB': '左边翼卫', 'RWB': '右边翼卫',
+    'LM': '左中场', 'CM': '中场', 'RM': '右中场',
+    'ST': '前锋'
+};
+
+function populateFormation(formationId, data) {
+    const formationContainer = document.getElementById(formationId);
+    for (const role in data) {
+        const players = data[role];
+        if (players && players.length > 0) {
+            players.forEach((player, index) => {
+                let playerDiv;
+                if (players.length > 1) {
+                    playerDiv = formationContainer.querySelector(`.player[data-role="${role}"][data-index="${index}"]`);
+                } else {
+                    playerDiv = formationContainer.querySelector(`.player[data-role="${role}"]`);
+                }
+                
+                if (playerDiv) {
+                    const positionName = positionDisplayNames[role] || '球员';
+                    playerDiv.querySelector('.player-name').textContent = `${positionName}: ${player['球员姓名']}`;
+                    playerDiv.dataset.playerData = JSON.stringify(player);
+
+                    const avatarDiv = playerDiv.querySelector('.player-avatar');
+                    if (player['球员照片URL'] && avatarDiv) {
+                        avatarDiv.style.backgroundImage = `url('${player['球员照片URL']}')`;
+                    }
+                }
+            });
+        }
+    }
+}
+
+
+function switchFormation(formationId) {
+    document.querySelectorAll('.formation-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(formationId).classList.add('active');
+    document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+    document.querySelector(`.tab-button[onclick="switchFormation('${formationId}')"]`).classList.add('active');
+}
+
+document.querySelectorAll('.player').forEach(playerDiv => {
+    playerDiv.addEventListener('click', () => {
+        const playerDataStr = playerDiv.dataset.playerData;
+        if (!playerDataStr) return;
+
+        const player = JSON.parse(playerDataStr);
+        
+        document.getElementById('player-details-card').style.display = 'block';
+        document.getElementById('detail-player-name').textContent = player['球员姓名'];
+        document.getElementById('detail-player-advantage').textContent = player.advantage;
+
+        // Scroll to the details card
+        document.getElementById('player-details-card').scrollIntoView({ behavior: 'smooth' });
+        
+        // Generate random-like data for radar chart as it's not in the DB
+        const radarData = [
+            { 
+                value: [
+                    (player['评分'] / 10 * 80) + Math.random() * 20, // def
+                    (player['评分'] / 10 * 80) + Math.random() * 20, // off
+                    player['传球成功率'] || 70 + Math.random() * 10, // pass
+                    75 + Math.random() * 20, // coverage
+                    70 + Math.random() * 20 // physical
+                ], 
+                name: player['球员姓名']
+            }
+        ];
+        
+        const barData = player.core_stats;
+
+        renderRadarChart(radarData);
+        renderBarChart(barData);
+    });
+});
+
+function renderRadarChart(data) {
+    const radarChart = echarts.init(document.getElementById('radar-chart'));
+    const option = {
+        title: { text: '攻防能力雷达图', left: 'center' },
+        tooltip: {},
+        radar: {
+            indicator: [
+                { name: '防守强度', max: 100 },
+                { name: '进攻效率', max: 100 },
+                { name: '传球精度', max: 100 },
+                { name: '跑动覆盖', max: 100 },
+                { name: '对抗成功率', max: 100 }
+            ]
+        },
+        series: [{
+            name: '球员能力',
+            type: 'radar',
+            data: data
+        }]
+    };
+    radarChart.setOption(option);
+}
+
+function renderBarChart(data) {
+    const barChart = echarts.init(document.getElementById('bar-chart'));
+    const labels = Object.keys(data);
+    const values = Object.values(data);
+
+    const option = {
+        title: { text: '个人核心数据', left: 'center' },
+        tooltip: { trigger: 'axis' },
+        xAxis: {
+            type: 'category',
+            data: labels
+        },
+        yAxis: {
+            type: 'value'
+        },
+        series: [{
+            data: values,
+            type: 'bar',
+            itemStyle: {
+                color: (params) => ['#5470c6', '#91cc75', '#fac858', '#ee6666'][params.dataIndex % 4]
+            }
+        }]
+    };
+    barChart.setOption(option, true); // `true` clears the previous chart instance
+}
+
+</script>
+{% endblock %}

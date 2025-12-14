@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 球员对比</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>球员对比</h1>
+    <p>选择两名球员进行数据对比，直观了解球员之间的能力差异</p>
+</div>
+
+<div class="compare-container">
+    <div class="player-selector">
+        <div class="player-selector-title">球员1</div>
+        <div class="player-search">
+            <input type="text" id="player-search-1" class="search-box" placeholder="搜索球员姓名或球队...">
+        </div>
+        <div class="player-list" id="player-list-1">
+            <div class="player-item">
+                <span>加载中...</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="player-selector">
+        <div class="player-selector-title">球员2</div>
+        <div class="player-search">
+            <input type="text" id="player-search-2" class="search-box" placeholder="搜索球员姓名或球队...">
+        </div>
+        <div class="player-list" id="player-list-2">
+            <div class="player-item">
+                <span>加载中...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="no-selection" class="card">
+    <div class="no-selection">
+        <i class="fas fa-info-circle"></i>
+        <p>请从上方列表中选择两名球员进行对比</p>
+    </div>
+</div>
+
+<div id="comparison-results" style="display: none;">
+    <div class="comparison-card">
+        <div class="comparison-header">
+            <div class="player-card-mini" id="player1-card"></div>
+            <div class="vs-text">VS</div>
+            <div class="player-card-mini" id="player2-card"></div>
+        </div>
+        
+        <div class="comparison-chart-container">
+            <div id="radar-chart" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>详细数据对比</h2>
+        
+        <div class="stat-grid" id="stats-comparison"></div>
+    </div>
+    
+    <div class="card">
+        <div class="comparison-chart-container">
+            <div id="bar-chart" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %} 

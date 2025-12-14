@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 位置分析</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/positions.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>位置分析</h1>
+    <p>分析不同位置球员的数据特征和表现</p>
+</div>
+
+<div class="card">
+    <div class="position-tabs">
+        <div class="position-tab active" data-position="中锋">中锋</div>
+        <div class="position-tab" data-position="右边锋">右边锋</div>
+        <div class="position-tab" data-position="左边锋">左边锋</div>
+        <div class="position-tab" data-position="前腰">前腰</div>
+        <div class="position-tab" data-position="后腰">后腰</div>
+        <div class="position-tab" data-position="右后卫">右后卫</div>
+        <div class="position-tab" data-position="左后卫">左后卫</div>
+        <div class="position-tab" data-position="中场">中场</div>
+        <div class="position-tab" data-position="门将">门将</div>
+        <div class="position-tab" data-position="影子前锋">影子前锋</div>
+    </div>
+    
+    <h3>位置统计数据</h3>
+    <div class="position-stats" id="position-stats">
+        <div class="loading">数据加载中...</div>
+    </div>
+    
+    <div class="row">
+        <div class="column">
+            <h3>位置特征分析</h3>
+            <div class="position-chart-container" id="position-stats-chart"></div>
+        </div>
+        <div class="column">
+            <h3>各位置对比</h3>
+            <div class="position-chart-container" id="position-comparison-chart"></div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="column">
+            <div class="position-players" id="best-players">
+                <div class="loading">数据加载中...</div>
+            </div>
+        </div>
+        <div class="column">
+            <h3>年龄分布</h3>
+            <div class="position-chart-container" id="age-distribution-chart"></div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/positions.js') }}"></script>
+{% endblock %} 

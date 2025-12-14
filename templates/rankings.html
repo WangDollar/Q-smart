@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 数据排行</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rankings.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>数据排行</h1>
+    <p>查看各项技术统计数据的排行榜</p>
+</div>
+
+<div class="card">
+    <div class="ranking-tabs">
+        <div class="ranking-tab active" data-category="goals">进球榜</div>
+        <div class="ranking-tab" data-category="assists">助攻榜</div>
+        <div class="ranking-tab" data-category="chances">创造机会</div>
+    </div>
+    
+    <div class="ranking-container">
+        <div class="ranking-list-container">
+            <h3>排名列表</h3>
+            <div class="ranking-list" id="ranking-list">
+                <div class="loading">数据加载中...</div>
+            </div>
+        </div>
+        
+        <div class="ranking-chart-container">
+            <div id="ranking-chart" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+    
+    <div class="data-trend-analysis" id="data-trend-analysis">
+        <!-- 数据趋势分析内容将通过JS动态生成 -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rankings.js') }}"></script>
+{% endblock %} 

@@ -1,0 +1,140 @@
+/* ai_analysis.css (优化版本) */
+.header {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* AI 功能介绍卡片（新增） */
+.ai-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.ai-feature-card {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 4px solid #2c5cbe;
+}
+
+.ai-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ai-feature-card i {
+    font-size: 40px;
+    color: #2c5cbe;
+    margin-bottom: 15px;
+}
+
+.ai-feature-card h3 {
+    color: #2c5cbe;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ai-feature-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 示例提示样式（优化） */
+.prompt-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.prompt-tag {
+    background-color: #e6f2ff;
+    color: #2c5cbe;
+    padding: 12px 24px;
+    border-radius: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(44, 92, 190, 0.15);
+    font-weight: 500;
+}
+
+.prompt-tag:hover {
+    background-color: #d0e3ff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(44, 92, 190, 0.25);
+}
+
+.prompt-tag i {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+/* 响应式设计优化 */
+@media (max-width: 768px) {
+    .ai-container {
+        height: 85vh;
+        max-width: 100%;
+        margin: 10px;
+        border-radius: 12px;
+    }
+
+    .chat-header {
+        padding: 15px 20px;
+    }
+
+    .chat-header h2 {
+        font-size: 20px;
+    }
+
+    .chat-messages {
+        padding: 15px 20px;
+    }
+
+    .message {
+        max-width: 90%;
+        padding: 12px 18px;
+        border-radius: 16px;
+    }
+
+    .chat-input {
+        padding: 15px 20px;
+        gap: 10px;
+    }
+
+    .input-box {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .send-button {
+        width: 45px;
+        height: 45px;
+    }
+
+    .send-button i {
+        font-size: 16px;
+    }
+
+    .ai-features {
+        grid-template-columns: 1fr;
+    }
+}

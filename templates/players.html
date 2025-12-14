@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 球员详情</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/players.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>球员详情</h1>
+    <p>查看所有球员的详细数据和统计信息</p>
+</div>
+
+<div class="card">
+    <div class="search-filters">
+        <div class="search-input">
+            <input type="text" id="player-search" class="search-box" placeholder="搜索球员姓名...">
+        </div>
+        <div>
+            <select id="team-filter" class="filter-select">
+                <option value="">所有球队</option>
+            </select>
+        </div>
+        <div>
+            <select id="position-filter" class="filter-select">
+                <option value="">所有位置</option>
+                <option value="门将">门将</option>
+                <option value="左后卫">左后卫</option>
+                <option value="右后卫">右后卫</option>
+                <option value="中卫">中卫</option>
+                <option value="后腰">后腰</option>
+                <option value="前腰">前腰</option>
+                <option value="左边锋">左边锋</option>
+                <option value="右边锋">右边锋</option>
+                <option value="中锋">中锋</option>
+                <option value="影子前锋">影子前锋</option>
+            </select>
+        </div>
+        <div>
+            <select id="sort-by" class="filter-select">
+                <option value="评分">按评分排序</option>
+                <option value="进球数">按进球数排序</option>
+                <option value="助攻数">按助攻数排序</option>
+                <option value="出场次数">按出场次数排序</option>
+            </select>
+        </div>
+        <button id="view-switcher" class="view-switcher">
+            <i class="fas fa-th-large"></i>
+            <span>卡片视图</span>
+        </button>
+    </div>
+    
+    <div id="player-table-container">
+        <table class="player-table" id="player-table">
+            <thead>
+                <tr>
+                    <th>球员</th>
+                    <th>球队</th>
+                    <th>位置</th>
+                    <th>年龄</th>
+                    <th>出场</th>
+                    <th>进球</th>
+                    <th>助攻</th>
+                    <th>传球成功率</th>
+                    <th>创造机会</th>
+                    <th>黄牌</th>
+                    <th>红牌</th>
+                    <th>评分</th>
+                </tr>
+            </thead>
+            <tbody id="player-list">
+                <tr>
+                    <td colspan="12" style="text-align: center; padding: 20px;">加载中...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div id="player-cards-container">
+        <div class="player-cards" id="player-cards">
+            <div class="loading-cards">加载中...</div>
+        </div>
+    </div>
+    
+    <div class="pagination" id="pagination"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/players.js') }}"></script>
+{% endblock %} 

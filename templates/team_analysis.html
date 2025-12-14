@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI组队分析 - 足球运动员数据可视化平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/team_analysis.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="team-analysis-container">
+    <header>
+        <h1>AI组队分析</h1>
+        <p>选择一个阵型，然后挑选球员，最后让AI为你分析球队的战术、优势和弱点。</p>
+    </header>
+
+    <div class="main-content">
+        <div class="settings-panel">
+            <h2>1. 选择阵型</h2>
+            <div class="formation-selector">
+                <button class="formation-btn" data-formation="4-4-2">4-4-2</button>
+                <button class="formation-btn" data-formation="5-4-1">5-4-1</button>
+                <button class="formation-btn" data-formation="4-3-3">4-3-3</button>
+            </div>
+            <div id="formation-description" class="formation-info">
+                <p class="placeholder">请选择一个阵型来查看介绍。</p>
+            </div>
+            <div class="actions">
+                <button id="analyze-button" class="analyze-btn" disabled>
+                    <i class="fas fa-magic"></i> 生成分析报告
+                </button>
+                <button id="reset-button" class="reset-btn">
+                    <i class="fas fa-undo"></i> 重置选择
+                </button>
+            </div>
+        </div>
+
+        <div class="pitch-area">
+            <h2>2. 选择球员</h2>
+            <div class="pitch">
+                <div class="goal"></div>
+                <div class="pitch-background"></div>
+                <!-- 球员插槽将由JS动态生成 -->
+            </div>
+        </div>
+
+        <div class="analysis-result-area">
+            <h2>3. AI分析报告</h2>
+            <div id="analysis-result" class="result-box">
+                <p class="placeholder">请先选择阵型和球员，然后点击生成分析报告。</p>
+            </div>
+             <div id="loading-indicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI正在分析中，请稍候...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 球员选择模态框 -->
+<div id="player-select-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h2>选择球员 - <span id="modal-position-title"></span></h2>
+        <div class="modal-toolbar">
+            <input type="text" id="player-search-input" placeholder="搜索球员名称...">
+            <select id="player-position-filter">
+                <option value="">所有位置</option>
+                <option value="前锋">前锋</option>
+                <option value="中场">中场</option>
+                <option value="后卫">后卫</option>
+                <option value="门将">门将</option>
+            </select>
+        </div>
+        <div id="player-list-container">
+            <!-- 球员列表将由JS动态加载 -->
+        </div>
+        <div class="pagination">
+            <button id="prev-page" disabled>&laquo; 上一页</button>
+            <span id="page-info"></span>
+            <button id="next-page" disabled>下一页 &raquo;</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='js/team_analysis.js') }}"></script>
+{% endblock %}

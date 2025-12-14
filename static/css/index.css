@@ -1,0 +1,183 @@
+.header {
+    padding: 30px !important;
+}
+
+.header h1 {
+    font-size: 32px !important;
+}
+
+.header p {
+    font-size: 16px !important;
+}
+
+.top-players-shell {
+    display: flex;
+    width: 100%;
+    height: 350px;
+    gap: 10px;
+}
+
+.player-box {
+    position: relative;
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: flex 0.4s ease-in-out;
+    cursor: pointer;
+}
+
+.player-box:hover {
+    flex: 5;
+}
+
+.player-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out;
+}
+
+.player-box:hover img {
+    transform: scale(1.05);
+}
+
+.player-box-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%);
+}
+
+.player-box-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    z-index: 2;
+}
+
+.player-box .rank {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.player-box .name {
+    font-size: 24px;
+    font-weight: bold;
+    transform: translateY(120px);
+    transition: transform 0.3s ease;
+}
+
+.player-box:hover .name {
+    transform: translateY(0);
+}
+
+.player-box .details {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+}
+
+.player-box:hover .details {
+    opacity: 1;
+}
+
+.player-box .details p {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+}
+
+.top-player-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.player-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #2c5cbe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 36px;
+    margin-right: 20px;
+}
+
+.player-info h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #2c5cbe;
+}
+
+.player-info p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.player-rating {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c5cbe;
+}
+
+.top-list {
+    margin-bottom: 20px;
+}
+
+.top-list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: white;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.top-list-item:hover {
+    background: #f5f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.top-list-rank {
+    font-weight: bold;
+    color: #2c5cbe;
+    margin-right: 10px;
+}
+
+.top-list-name {
+    flex-grow: 1;
+}
+
+.top-list-team {
+    color: #666;
+    margin-right: 20px;
+}
+
+.top-list-value {
+    font-weight: bold;
+    min-width: 40px;
+    text-align: right;
+}
+
+.data-lists-container {
+    display: flex;
+    gap: 20px;
+}
+
+.data-lists-container .column {
+    flex: 1;
+}

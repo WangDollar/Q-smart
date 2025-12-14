@@ -1,0 +1,426 @@
+/* Basic styling for the team analysis page */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --text-color: #333;
+    --pitch-color: #538d31;
+    --pitch-line-color: rgba(255, 255, 255, 0.7);
+    --modal-bg: rgba(0,0,0,0.6);
+}
+
+.team-analysis-container {
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+}
+
+header p {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.settings-panel, .analysis-result-area, .pitch-area {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.settings-panel h2, .analysis-result-area h2, .pitch-area h2 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.formation-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.formation-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+    min-height: 100px;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.formation-info h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+.formation-info p {
+    margin-bottom: 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.formation-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: #e9ecef;
+    color: var(--secondary-color);
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.formation-btn.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.analyze-btn, .reset-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.analyze-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.analyze-btn:disabled {
+    background-color: #a3d9b1;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.pitch-area {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.pitch {
+    position: relative;
+    width: 100%;
+    padding-top: 65%; /* Aspect ratio for a football pitch */
+    background-color: var(--pitch-color);
+    border: 3px solid var(--pitch-line-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.goal {
+    position: absolute;
+    top: 38%;
+    left: -2%;
+    width: 4%;
+    height: 24%;
+    border: 3px solid var(--pitch-line-color);
+    border-left: none;
+    z-index: 1;
+}
+
+.pitch-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        /* Penalty boxes */
+        radial-gradient(circle at 15% 50%, transparent 12%, var(--pitch-line-color) 12%, var(--pitch-line-color) 12.5%, transparent 12.5%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.player-slot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 100px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 2px dashed var(--secondary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.player-slot:hover {
+    background-color: #fff;
+    border-color: var(--primary-color);
+}
+
+.player-slot.filled {
+    background-color: #d4edda;
+    border: 2px solid #28a745;
+}
+
+.player-slot .player-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 5px;
+    background-color: rgba(0,0,0,0.1);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pitch-line-color);
+    font-size: 24px;
+    margin: 0 auto 5px;
+}
+
+.player-slot .player-image::before {
+    content: '⚽';
+    opacity: 0.6;
+}
+
+.player-slot.filled .player-image::before,
+.player-slot .player-image[style*="url"]::before {
+    content: '';
+}
+
+.player-slot .position-name {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.player-slot .player-name {
+    font-size: 0.8em;
+    color: var(--primary-color);
+    margin-top: 2px;
+    line-height: 1.1;
+    word-break: break-word;
+}
+
+.analysis-result-area {
+    grid-column: 1 / 3;
+    grid-row: 2;
+}
+
+.result-box {
+    min-height: 200px;
+    background: #fdfdff;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 15px;
+    overflow-y: auto;
+    line-height: 1.6;
+}
+.result-box .placeholder{
+    color:#999;
+}
+.result-box h1, .result-box h2, .result-box h3 {
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    color: var(--primary-color);
+}
+.result-box strong {
+    color: #333;
+}
+.result-box ul, .result-box ol {
+    padding-left: 20px;
+}
+.loading {
+    text-align: center;
+    padding: 20px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Modal styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-bg);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#player-search-input, #player-position-filter {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#player-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.player-card {
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.player-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.player-card::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.player-card .card-image, .player-card .card-image-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    float: left;
+    margin-right: 10px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.player-card .card-image-placeholder {
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    color: #aaa;
+}
+
+.player-card .card-details {
+    overflow: hidden;
+}
+
+.player-card h4 {
+    margin: 0 0 5px 0;
+    color: var(--primary-color);
+}
+.player-card p{
+    margin: 2px 0;
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination button {
+    padding: 8px 12px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.player-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f8f9fa;
+}
+
+.player-card.disabled:hover {
+    box-shadow: none;
+}

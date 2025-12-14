@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能球员推荐 - 足球数据可视化平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recommendations.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>智能球员推荐</h1>
+    <p>利用数据驱动的算法，发现隐藏的瑰宝、寻找未来之星或为您的明星球员寻找完美替代者。</p>
+</div>
+
+<!-- 寻找替代者 -->
+<div class="recommendation-section card">
+    <h2 class="card-title">寻找替代者</h2>
+    <p class="section-description">选择一名球员，系统将根据技术特点和数据表现，为您寻找风格相似的年轻替代者。</p>
+    <div class="finder-container">
+        <div class="search-wrapper">
+            <input type="text" id="player-search-input" class="search-box" placeholder="输入球员姓名查找，例如 '德布劳内'">
+            <div id="search-results-dropdown" class="search-results-dropdown"></div>
+        </div>
+        <button id="find-similar-btn" class="btn" disabled>寻找相似球员</button>
+    </div>
+    <div id="similar-players-results-container" class="results-container" style="display: none;">
+        <h4>为 <strong id="target-player-name"></strong> 寻找到的替代者：</h4>
+        <div id="similar-players-list" class="player-grid"></div>
+        <div id="similar-players-loader" class="loader" style="display: none;"></div>
+    </div>
+</div>
+
+<!-- 推荐列表 -->
+<div class="recommendation-grids">
+    <!-- 未来之星 -->
+    <div class="recommendation-section card">
+        <h2 class="card-title">未来之星 (Wonderkids)</h2>
+        <p class="section-description">年龄在21岁以下，但已经展现出巨大潜力的年轻球员。</p>
+        <div id="wonderkids-list" class="player-grid"></div>
+        <div id="wonderkids-loader" class="loader"></div>
+    </div>
+
+    <!-- 老而弥坚 -->
+    <div class="recommendation-section card">
+        <h2 class="card-title">老而弥坚 (Veteran Gems)</h2>
+        <p class="section-description">年龄超过32岁，但依然保持顶级竞技状态的经验丰富的球员。</p>
+        <div id="veterans-list" class="player-grid"></div>
+        <div id="veterans-loader" class="loader"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+{% endblock %}

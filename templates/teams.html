@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Q-Smart 足答对决平台 - 球队分析</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/teams.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>球队分析</h1>
+    <p>分析各支球队的整体表现和球员构成</p>
+</div>
+
+<div class="search-container">
+    <input type="text" id="team-search" class="search-box" placeholder="搜索球队名称...">
+</div>
+
+<div id="teams-overview" class="teams-overview">
+    <div class="tabs-container">
+        <div class="tab-buttons">
+            <div class="tab-button active" data-tab="goals-tab">进球助攻</div>
+            <div class="tab-button" data-tab="bubble-tab">球队规模关系</div>
+        </div>
+        
+        <div class="tab-content" id="goals-tab">
+            <div class="card">
+                <div class="chart-container" id="teams-goals-chart-container">
+                    <div id="teams-goals-chart"></div>
+                    <div class="scroll-hint" id="goals-scroll-hint">← 左右滑动查看更多 →</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="bubble-tab">
+            <div class="card">
+                <div class="chart-container">
+                    <div id="teams-bubble-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>球队列表</h2>
+<div class="team-stats-container" id="teams-container">
+    <div class="team-card">
+        <div class="team-name">加载中...</div>
+        <div class="loading-spinner"></div>
+    </div>
+</div>
+
+<div class="card" id="team-details" style="display: none;">
+    <div class="team-details-header">
+        <div class="team-details-name" id="detail-team-name">球队名称</div>
+        <div class="team-details-back" onclick="hideTeamDetails()">
+            <i class="fas fa-arrow-left"></i> 返回球队列表
+        </div>
+    </div>
+    
+    <div id="team-info-container">
+        <div class="info-card">
+            <div class="info-item">
+                <div class="info-label">球员数量</div>
+                <div class="info-value">-</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">平均年龄</div>
+                <div class="info-value">-</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">平均评分</div>
+                <div class="info-value highlight">-</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">总进球数</div>
+                <div class="info-value">-</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">总助攻数</div>
+                <div class="info-value">-</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="charts-grid">
+        <div class="chart-box">
+            <div class="chart-title">球员位置分布</div>
+            <div class="chart-container" id="team-position-chart"></div>
+        </div>
+        <div class="chart-box">
+            <div class="chart-title">球队数据雷达图</div>
+            <div class="chart-container" id="team-radar-chart"></div>
+        </div>
+        <div class="chart-box">
+            <div class="chart-title">球员年龄分布</div>
+            <div class="chart-container" id="team-age-chart"></div>
+        </div>
+        <div class="chart-box">
+            <div class="chart-title">球员表现分布</div>
+            <div class="chart-container" id="players-rating-scatter"></div>
+        </div>
+    </div>
+    
+    <h3>球队球员列表</h3>
+    <table class="team-players-table">
+        <thead>
+            <tr>
+                <th>球员</th>
+                <th>位置</th>
+                <th>年龄</th>
+                <th>出场</th>
+                <th>进球</th>
+                <th>助攻</th>
+                <th>评分</th>
+            </tr>
+        </thead>
+        <tbody id="team-players-list">
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 20px;">加载中...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/teams.js') }}"></script>
+<script>
+    // 切换标签页功能
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有标签页和内容的活动状态
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // 添加当前标签页和内容的活动状态
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // 触发窗口调整事件以重新绘制图表
+                window.dispatchEvent(new Event('resize'));
+            });
+        });
+    });
+</script>
+{% endblock %} 
